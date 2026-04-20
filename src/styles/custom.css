@@ -1,0 +1,535 @@
+@import url("https://fonts.googleapis.com/css2?family=Rokkitt:wght@400;500;600;700&family=Spectral:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap");
+
+/* =========================================================================
+   Design tokens
+   ========================================================================= */
+
+:root {
+  /* Font roles */
+  --font-display: "Rokkitt", Georgia, "Times New Roman", serif;
+  --font-body: "Spectral", Georgia, "Times New Roman", serif;
+  --font-ui: "Roboto Mono", SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+  --font-mono: "Roboto Mono", SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+
+  /* Major-third type scale */
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.563rem;
+  --step-3: 1.953rem;
+  --step-4: 2.441rem;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Color palette */
+  --color-bg: #ffffff;
+  --color-text: #111111;
+  --color-secondary: #333333;
+  --color-muted: #555555;
+  --color-rule: #cccccc;
+  --color-link: #0000ee;
+  --color-link-visited: #551a8b;
+  --color-link-low: #e6e6ff;
+}
+
+@media (max-width: 48rem) {
+  :root {
+    --step-1: 1.2rem;
+    --step-2: 1.44rem;
+    --step-3: 1.728rem;
+    --step-4: 2.074rem;
+  }
+}
+
+/* =========================================================================
+   Starlight token overrides — force a single light palette for both themes
+   ========================================================================= */
+
+:root,
+:root[data-theme="light"],
+:root[data-theme="dark"] {
+  --sl-font: var(--font-body);
+  --sl-font-mono: var(--font-mono);
+
+  /* Tightened layout widths — the 20px root inflates Starlight's defaults,
+     so we specify absolute widths that fit a 1280-1440px viewport. */
+  --sl-content-width: 38rem;
+  --sl-sidebar-width: 13rem;
+  --sl-sidebar-pad-x: 0.75rem;
+  --sl-content-pad-x: 1.25rem;
+  --sl-nav-pad-x: 1rem;
+  --sl-nav-height: 3.5rem;
+  --sl-line-height: 1.7;
+
+  --sl-color-bg: var(--color-bg);
+  --sl-color-bg-nav: var(--color-bg);
+  --sl-color-bg-sidebar: var(--color-bg);
+  --sl-color-bg-inline-code: #f5f5f5;
+  --sl-color-text: var(--color-text);
+  --sl-color-text-accent: var(--color-link);
+  --sl-color-text-invert: #ffffff;
+  --sl-color-accent: var(--color-link);
+  --sl-color-accent-high: var(--color-link);
+  --sl-color-accent-low: var(--color-link-low);
+  --sl-color-white: var(--color-text);
+  --sl-color-gray-1: var(--color-secondary);
+  --sl-color-gray-2: var(--color-muted);
+  --sl-color-gray-3: var(--color-muted);
+  --sl-color-gray-4: var(--color-rule);
+  --sl-color-gray-5: var(--color-rule);
+  --sl-color-gray-6: #f5f5f5;
+  --sl-color-gray-7: #fafafa;
+  --sl-color-black: var(--color-bg);
+  --sl-color-hairline: var(--color-rule);
+  --sl-color-hairline-light: var(--color-rule);
+  --sl-color-hairline-shade: var(--color-rule);
+
+  color-scheme: light;
+}
+
+html {
+  font-size: 18px;
+}
+
+@media (min-width: 90rem) {
+  html {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 48rem) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.7;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+/* =========================================================================
+   Typography — headings, body, links
+   ========================================================================= */
+
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3,
+.sl-markdown-content h4,
+.sl-markdown-content h5,
+.sl-markdown-content h6,
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.12;
+  text-wrap: balance;
+  color: var(--color-text);
+  margin-bottom: var(--space-4);
+}
+
+.sl-markdown-content h1,
+.page-title,
+h1.content-title {
+  font-size: var(--step-3);
+  margin-top: 0;
+}
+.sl-markdown-content h2 {
+  font-size: var(--step-2);
+  margin-top: var(--space-10);
+}
+.sl-markdown-content h3 {
+  font-size: var(--step-1);
+  margin-top: var(--space-8);
+}
+.sl-markdown-content h4 {
+  font-size: var(--step-0);
+  margin-top: var(--space-6);
+  font-weight: 700;
+}
+
+/* Page title (Starlight's <h1>) */
+.sl-markdown-content > :first-child {
+  margin-top: 0;
+}
+
+/* Body paragraphs */
+.sl-markdown-content p,
+.sl-markdown-content ul,
+.sl-markdown-content ol {
+  margin-bottom: var(--space-6);
+}
+
+.sl-markdown-content p,
+.sl-markdown-content li {
+  line-height: 1.7;
+}
+
+/* Links */
+.sl-markdown-content a:not(:where(.not-content *, .sl-link-card *)) {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 0.1em;
+  text-decoration-thickness: 1px;
+}
+
+.sl-markdown-content
+  a:not(:where(.not-content *, .sl-link-card *)):visited {
+  color: var(--color-link-visited);
+}
+
+.sl-markdown-content
+  a:not(:where(.not-content *, .sl-link-card *)):hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Selection */
+::selection {
+  background: var(--color-link);
+  color: #ffffff;
+}
+
+/* =========================================================================
+   UI chrome — nav, sidebar, footer, meta
+   ========================================================================= */
+
+header.header,
+.sidebar-pane,
+nav.sidebar,
+aside.right-sidebar,
+.content-panel .sl-flex,
+footer,
+.pagination-links {
+  font-family: var(--font-ui);
+  letter-spacing: 0.02em;
+}
+
+.site-title,
+.sl-link-card .title,
+.sl-link-card .description,
+.page-title,
+starlight-theme-select,
+.meta,
+time {
+  font-family: var(--font-ui);
+}
+
+/* Masthead / site title */
+.site-title {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* Header row — keep everything tight on one line */
+header.header {
+  padding-inline: var(--space-4);
+}
+
+header.header .sl-flex {
+  gap: var(--space-4);
+}
+
+/* Sidebar link styling */
+.sidebar-content a,
+.sidebar-content span,
+.sidebar-content summary,
+aside a {
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--color-secondary);
+  letter-spacing: 0;
+}
+
+.sidebar-content ul {
+  padding-inline-start: 0.5rem;
+}
+
+.sidebar-content summary {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.sidebar-content a[aria-current="page"] {
+  color: var(--color-link);
+  background: transparent !important;
+  font-weight: 500;
+}
+
+/* Meta text helpers (for authoring use in MDX) */
+.meta-text {
+  font-family: var(--font-ui);
+  font-size: var(--step--1);
+  color: var(--color-muted);
+  letter-spacing: 0.02em;
+}
+
+.section-label,
+.masthead-kicker {
+  font-family: var(--font-ui);
+  font-size: var(--step--1);
+  color: var(--color-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Hide the theme selector — design spec is light-mode only */
+starlight-theme-select,
+.theme-select,
+[data-theme-select] {
+  display: none !important;
+}
+
+/* =========================================================================
+   Content elements — tables, blockquotes, code, rules, images
+   ========================================================================= */
+
+.sl-markdown-content blockquote {
+  border-left: 1px solid var(--color-rule);
+  padding-left: var(--space-6);
+  margin-left: 0;
+  color: var(--color-secondary);
+  font-style: normal;
+}
+
+.sl-markdown-content hr {
+  border: none;
+  border-top: 1px solid var(--color-rule);
+  margin: var(--space-8) 0;
+}
+
+.sl-markdown-content table {
+  font-family: var(--font-ui);
+  font-size: var(--step--1);
+  border-collapse: collapse;
+  width: 100%;
+  display: block;
+  overflow-x: auto;
+}
+
+.sl-markdown-content th,
+.sl-markdown-content td {
+  border: 1px solid var(--color-rule);
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  vertical-align: top;
+}
+
+.sl-markdown-content th {
+  font-weight: 600;
+  background: #fafafa;
+}
+
+.sl-markdown-content pre {
+  border: 1px solid var(--color-rule);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+}
+
+.sl-markdown-content code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: #f5f5f5;
+  padding: 0.1em 0.3em;
+  border-radius: 2px;
+}
+
+.sl-markdown-content figcaption {
+  font-family: var(--font-ui);
+  font-size: var(--step--1);
+  color: var(--color-muted);
+  text-align: center;
+  margin-top: var(--space-2);
+}
+
+.sl-markdown-content svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: var(--space-6) auto;
+}
+
+/* Ornament / section-break helper */
+.ornament {
+  font-family: var(--font-ui);
+  font-size: var(--step--1);
+  color: var(--color-muted);
+  letter-spacing: 0.2em;
+  text-align: center;
+  margin: var(--space-10) 0;
+}
+
+/* =========================================================================
+   Starlight-specific tweaks
+   ========================================================================= */
+
+/* CardGrid LinkCards — compact, square, no drop-shadow */
+.sl-link-card {
+  border: 1px solid var(--color-rule) !important;
+  border-radius: 0 !important;
+  background: var(--color-bg) !important;
+  box-shadow: none !important;
+  padding: var(--space-3) var(--space-4) !important;
+}
+
+.sl-link-card:hover {
+  border-color: var(--color-link) !important;
+  background: #fafaff !important;
+}
+
+.sl-link-card .title,
+.sl-link-card .sl-link-card-title {
+  font-family: var(--font-display);
+  font-size: var(--step-0);
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.2;
+  margin-bottom: var(--space-1);
+}
+
+.sl-link-card .description,
+.sl-link-card .sl-link-card-description {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--color-muted);
+  letter-spacing: 0;
+}
+
+.sl-link-card .icon {
+  display: none !important;
+}
+
+/* CardGrid — tighter column min-width so cards don't blow out */
+.sl-container {
+  --sl-card-grid-min: 14rem;
+}
+
+/* =========================================================================
+   Home page — custom helper classes
+   ========================================================================= */
+
+.sl-markdown-content .lede {
+  font-family: var(--font-body);
+  font-size: var(--step-1);
+  line-height: 1.5;
+  color: var(--color-secondary);
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-8);
+  max-width: 38rem;
+}
+
+.sl-markdown-content .tldr {
+  border-left: 2px solid var(--color-link);
+  padding: var(--space-2) var(--space-6);
+  margin: var(--space-8) 0;
+  background: transparent;
+}
+
+.sl-markdown-content .tldr .section-label {
+  margin: 0 0 var(--space-2) 0;
+  color: var(--color-link);
+}
+
+.sl-markdown-content .tldr ul {
+  margin: 0;
+  padding-left: var(--space-4);
+}
+
+.sl-markdown-content .tldr li {
+  margin-bottom: var(--space-2);
+  line-height: 1.5;
+}
+
+.sl-markdown-content .tldr li:last-child {
+  margin-bottom: 0;
+}
+
+.sl-markdown-content .section-break {
+  border: none;
+  border-top: 1px solid var(--color-rule);
+  margin: var(--space-12) 0 var(--space-8);
+}
+
+.sl-markdown-content .byline {
+  font-family: var(--font-ui);
+  font-size: var(--step--1);
+  color: var(--color-muted);
+  letter-spacing: 0.02em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-10);
+}
+
+.sl-markdown-content .byline span {
+  display: inline-block;
+}
+
+.sl-markdown-content .byline span + span::before {
+  content: "· ";
+  color: var(--color-rule);
+  margin-right: var(--space-2);
+}
+
+.sl-markdown-content .colophon {
+  font-family: var(--font-ui);
+  font-size: var(--step--1);
+  line-height: 1.5;
+  color: var(--color-muted);
+  margin-top: var(--space-10);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-rule);
+  max-width: 40rem;
+}
+
+/* Right-sidebar (TOC) */
+.right-sidebar-container,
+.right-sidebar-panel,
+.right-sidebar-panel a,
+.right-sidebar-panel summary {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.right-sidebar-panel h2 {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* Header bar */
+header.header {
+  border-bottom: 1px solid var(--color-rule);
+}
+
+/* Buttons (hero actions, etc.) */
+.action {
+  font-family: var(--font-ui);
+  letter-spacing: 0.02em;
+  border-radius: 0 !important;
+}
