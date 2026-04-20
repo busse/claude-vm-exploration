@@ -28,6 +28,9 @@ export default defineConfig({
       },
       lastUpdated: true,
       customCss: ["./src/styles/custom.css"],
+      components: {
+        Banner: "./src/components/Banner.astro",
+      },
       sidebar: [
         {
           label: "Architecture",
